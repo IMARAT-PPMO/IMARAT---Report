@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IMARAT — Monthly Performance Report | May 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dark: #8B6914;
+    --navy: #0D1B2A;
+    --navy-mid: #1B2E44;
+    --navy-soft: #243447;
+    --cream: #FAF7F2;
+    --cream-mid: #F2EDE4;
+    --text: #1a1a1a;
+    --text-muted: #5a5a5a;
+    --text-hint: #999;
+    --border: #e0d8cd;
+    --border-dark: #c8bfb3;
+    --red: #c0392b;
+    --success: #1e7e5a;
+    --radius: 10px;
+    --shadow: 0 2px 16px rgba(13,27,42,0.08);
+    --shadow-lg: 0 8px 40px rgba(13,27,42,0.14);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── PAGE HEADER ── */
+  .page-header {
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+  }
+  .page-header::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+  }
+  .header-inner {
+    max-width: 860px; margin: 0 auto;
+    padding: 2.5rem 2rem 2rem;
+    display: flex; align-items: flex-start; gap: 1.5rem;
+  }
+  .logo-box {
+    width: 60px; height: 60px; border-radius: 12px; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 600; color: var(--navy); letter-spacing: 1px;
+  }
+  .header-text { flex: 1; }
+  .org-name {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--gold-light); font-size: 26px; font-weight: 600; letter-spacing: 3px;
+    line-height: 1.1;
+  }
+  .org-full { color: rgba(255,255,255,0.4); font-size: 10px; letter-spacing: 2px; margin-top: 3px; }
+  .header-divider { width: 40px; height: 1px; background: var(--gold); margin: 12px 0; opacity: 0.5; }
+  .form-title { color: #fff; font-size: 16px; font-weight: 400; }
+  .period-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 8px;
+    background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold-light); font-size: 12px; padding: 4px 14px; border-radius: 20px;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .main { max-width: 860px; margin: 0 auto; padding: 2rem; }
+
+  .req-note { font-size: 12px; color: var(--text-hint); margin-bottom: 1.5rem; }
+  .req-note span { color: var(--red); }
+
+  /* ── SECTION CARD ── */
+  .section-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .section-head {
+    display: flex; align-items: center; gap: 10px;
+    padding: 14px 20px;
+    background: var(--navy);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .section-icon {
+    width: 28px; height: 28px; border-radius: 7px;
+    background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.3);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold-light); font-size: 14px;
+  }
+  .section-title { font-size: 13px; font-weight: 500; color: #fff; letter-spacing: 0.5px; }
+  .section-body { padding: 22px; }
+
+  /* ── FIELD GRID ── */
+  .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .field-group { display: flex; flex-direction: column; gap: 5px; }
+  .field-label { font-size: 11px; color: var(--text-muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.6px; }
+  .field-label .req-mark { color: var(--red); margin-left: 2px; }
+  input[type=text], input[type=date], input[type=number], select, textarea {
+    width: 100%; padding: 9px 12px; font-size: 14px; font-family: 'DM Sans', sans-serif;
+    border: 1px solid var(--border-dark); border-radius: 7px;
+    background: var(--cream); color: var(--text);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none; -webkit-appearance: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none; border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.15);
+    background: #fff;
+  }
+  input.error, select.error { border-color: var(--red); background: #fff5f5; }
+  select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px; cursor: pointer; }
+
+  /* ── PROJECT BLOCKS ── */
+  .project-block {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: var(--shadow);
+  }
+  .project-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 18px;
+    background: var(--cream-mid);
+    border-bottom: 1px solid var(--border);
+  }
+  .proj-label { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; color: var(--navy); }
+  .proj-badge {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--navy); color: var(--gold-light);
+    font-size: 12px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .btn-remove {
+    padding: 5px 12px; font-size: 12px; font-family: 'DM Sans', sans-serif;
+    background: #fff; border: 1px solid #f5c6c6; color: var(--red);
+    border-radius: 6px; cursor: pointer; transition: background 0.15s;
+  }
+  .btn-remove:hover { background: #fff5f5; }
+  .project-body { padding: 18px; }
+  .proj-name-row { margin-bottom: 16px; }
+
+  /* ── TASKS TABLE ── */
+  .tasks-scroll { overflow-x: auto; border-radius: 8px; border: 1px solid var(--border); }
+  table.tasks {
+    width: 100%; border-collapse: collapse; font-size: 13px; min-width: 640px;
+  }
+  table.tasks thead tr { background: var(--navy); }
+  table.tasks th {
+    padding: 9px 10px; text-align: left;
+    color: rgba(255,255,255,0.6); font-weight: 400; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;
+    border-right: 1px solid rgba(255,255,255,0.06);
+  }
+  table.tasks th:last-child { border-right: none; }
+  table.tasks td {
+    padding: 7px 8px; border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  table.tasks tbody tr:last-child td { border-bottom: none; }
+  table.tasks tbody tr:hover td { background: var(--cream); }
+  table.tasks tfoot td {
+    padding: 9px 10px; background: var(--cream-mid);
+    border-top: 1px solid var(--border-dark); font-size: 12px;
+  }
+  table.tasks input { padding: 6px 8px; font-size: 13px; border-radius: 6px; background: #fff; }
+  .num-cell { color: var(--text-hint); font-size: 12px; text-align: center; width: 30px; }
+  .col-task { min-width: 160px; }
+  .col-tat { width: 95px; }
+  .col-times { width: 95px; }
+  .col-mhpt { width: 100px; font-size: 13px; color: var(--text-muted); padding: 7px 10px; }
+  .col-total { width: 100px; font-weight: 500; padding: 7px 10px; }
+  .col-del { width: 36px; text-align: center; }
+  .proj-subtotal { font-weight: 500; color: var(--navy); }
+  .btn-del {
+    background: none; border: none; cursor: pointer;
+    color: var(--text-hint); font-size: 16px; padding: 2px 5px; border-radius: 5px; line-height: 1;
+    transition: color 0.15s, background 0.15s;
+  }
+  .btn-del:hover { color: var(--red); background: #fff0f0; }
+  .btn-add-task {
+    margin-top: 10px; padding: 7px 14px; font-size: 12px; font-family: 'DM Sans', sans-serif;
+    background: none; border: 1px dashed var(--border-dark);
+    color: var(--text-muted); border-radius: 7px; cursor: pointer;
+    display: flex; align-items: center; gap: 5px; transition: all 0.15s;
+  }
+  .btn-add-task:hover { background: var(--cream); color: var(--navy); border-color: var(--gold); border-style: solid; }
+
+  .add-project-btn {
+    width: 100%; padding: 13px; font-size: 14px; font-family: 'DM Sans', sans-serif;
+    background: none; border: 1.5px dashed var(--border-dark);
+    color: var(--text-muted); border-radius: var(--radius);
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+    margin-bottom: 1.5rem; transition: all 0.15s;
+  }
+  .add-project-btn:hover { border-color: var(--gold); color: var(--navy); background: rgba(201,168,76,0.05); border-style: solid; }
+
+  /* ── SUMMARY ── */
+  .summary-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 1.5rem; }
+  .sum-card { background: var(--navy); border-radius: var(--radius); padding: 16px 18px; }
+  .sum-label { font-size: 10px; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 4px; }
+  .sum-val { font-size: 28px; font-weight: 300; font-family: 'Cormorant Garamond', serif; color: var(--gold-light); }
+  .sum-unit { font-size: 11px; color: rgba(255,255,255,0.3); margin-top: 2px; }
+
+  /* ── DECLARATION ── */
+  .declaration {
+    border-left: 3px solid var(--gold);
+    background: rgba(201,168,76,0.05);
+    padding: 14px 18px; margin-bottom: 1.5rem;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    font-size: 13px; color: var(--text-muted); line-height: 1.65;
+  }
+  .declaration label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+  .declaration input[type=checkbox] { margin-top: 3px; flex-shrink: 0; width: 16px; height: 16px; accent-color: var(--gold-dark); cursor: pointer; }
+
+  /* ── SUBMIT ROW ── */
+  .submit-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .btn-reset {
+    padding: 11px 24px; font-size: 14px; font-family: 'DM Sans', sans-serif;
+    background: #fff; border: 1px solid var(--border-dark);
+    color: var(--text-muted); border-radius: var(--radius); cursor: pointer; transition: all 0.15s;
+  }
+  .btn-reset:hover { background: var(--cream); color: var(--text); }
+  .btn-submit {
+    padding: 11px 36px; font-size: 14px; font-weight: 500; font-family: 'DM Sans', sans-serif;
+    background: var(--navy); color: var(--gold-light);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: var(--radius); cursor: pointer;
+    display: flex; align-items: center; gap: 8px; transition: all 0.15s;
+    box-shadow: 0 2px 12px rgba(13,27,42,0.2);
+  }
+  .btn-submit:hover { background: #1B2E44; border-color: var(--gold); }
+  .btn-export {
+    padding: 11px 24px; font-size: 14px; font-family: 'DM Sans', sans-serif;
+    background: var(--gold-dark); color: #fff;
+    border: none; border-radius: var(--radius); cursor: pointer;
+    display: flex; align-items: center; gap: 8px; transition: all 0.15s;
+  }
+  .btn-export:hover { background: var(--gold); color: var(--navy); }
+
+  /* ── TOAST ── */
+  #toast {
+    display: none; position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+    background: var(--navy); color: #fff; padding: 14px 20px;
+    border-radius: var(--radius); border-left: 4px solid var(--gold);
+    font-size: 14px; max-width: 340px; box-shadow: var(--shadow-lg);
+    animation: slideUp 0.25s ease;
+  }
+  #toast.success { border-left-color: var(--success); }
+  #toast.error { border-left-color: var(--red); }
+  @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+  /* ── SUCCESS SCREEN ── */
+  #success-screen {
+    display: none; position: fixed; inset: 0; z-index: 9998;
+    background: var(--cream); flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 2rem;
+  }
+  .success-icon {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: var(--navy); display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem; font-size: 32px; color: var(--gold-light);
+  }
+  .success-title { font-family: 'Cormorant Garamond', serif; font-size: 32px; color: var(--navy); margin-bottom: 0.5rem; }
+  .success-sub { color: var(--text-muted); font-size: 15px; max-width: 420px; margin-bottom: 2rem; }
+  .success-meta {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px 24px;
+    font-size: 13px; color: var(--text-muted); margin-bottom: 2rem;
+    text-align: left; max-width: 360px; width: 100%;
+  }
+  .success-meta strong { color: var(--navy); display: block; margin-bottom: 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .success-meta p { margin-bottom: 4px; }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: #fff; }
+    .page-header { background: #fff; border-bottom: 2px solid #000; }
+    .org-name, .form-title { color: #000; }
+    .section-head { background: #f0f0f0; border: 1px solid #ccc; }
+    .section-title { color: #000; }
+    .btn-submit, .btn-reset, .btn-export, .add-project-btn, .btn-add-task, .btn-del, .btn-remove { display: none; }
+    .sum-card { background: #f0f0f0; border: 1px solid #ccc; }
+    .sum-val, .sum-label, .sum-unit { color: #000; }
+    .project-block, .section-card { break-inside: avoid; }
+  }
+
+  @media (max-width: 600px) {
+    .header-inner { flex-direction: column; padding: 1.5rem; }
+    .main { padding: 1rem; }
+    .summary-row { grid-template-columns: 1fr 1fr; }
+    .submit-row { flex-direction: column; }
+    .btn-submit, .btn-reset, .btn-export { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <div class="header-inner">
+    <div class="logo-box">IM</div>
+    <div class="header-text">
+      <div class="org-name">IMARAT</div>
+      <div class="org-full">INTELLIGENT MANAGEMENT &amp; REAL ESTATE ADVISORY TRUST</div>
+      <div class="header-divider"></div>
+      <div class="form-title">Employee Monthly Performance Report</div>
+      <div class="period-badge">&#128197; Reporting Period: May 2026 &nbsp;|&nbsp; Deadline: 5 June 2026</div>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+  <p class="req-note"><span>*</span> All fields marked with an asterisk are required.</p>
+
+  <!-- Section 1: Employee Info -->
+  <div class="section-card">
+    <div class="section-head">
+      <div class="section-icon">&#128100;</div>
+      <span class="section-title">Employee Information</span>
+    </div>
+    <div class="section-body">
+      <div class="field-grid">
+        <div class="field-group">
+          <label class="field-label">SAP ID <span class="req-mark">*</span></label>
+          <input type="text" id="sap-id" placeholder="e.g. EMP-00123" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">Full Name <span class="req-mark">*</span></label>
+          <input type="text" id="emp-name" placeholder="As per employment record" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">Designation <span class="req-mark">*</span></label>
+          <input type="text" id="designation" placeholder="e.g. Senior Analyst" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">Department <span class="req-mark">*</span></label>
+          <select id="department">
+            <option value="">Select department</option>
+            <option>Finance &amp; Accounts</option>
+            <option>Human Resources</option>
+            <option>Operations</option>
+            <option>Project Management</option>
+            <option>Sales &amp; Marketing</option>
+            <option>Information Technology</option>
+            <option>Legal &amp; Compliance</option>
+            <option>Customer Relations</option>
+            <option>Procurement</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Line Manager <span class="req-mark">*</span></label>
+          <input type="text" id="line-manager" placeholder="Name of direct supervisor" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">Salary (PKR) <span class="req-mark">*</span></label>
+          <input type="number" id="salary" placeholder="Monthly gross salary" min="0" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">Date of Joining <span class="req-mark">*</span></label>
+          <input type="date" id="joining-date" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">Date of Submission</label>
+          <input type="date" id="submission-date" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 2: Projects -->
+  <div class="section-card">
+    <div class="section-head">
+      <div class="section-icon">&#128203;</div>
+      <span class="section-title">Projects, Tasks &amp; Monthly Performance — May 2026</span>
+    </div>
+    <div class="section-body">
+      <div id="projects-container"></div>
+    </div>
+  </div>
+
+  <button class="add-project-btn" onclick="addProject()">
+    &#43; Add another project
+  </button>
+
+  <!-- Summary -->
+  <div class="summary-row">
+    <div class="sum-card">
+      <div class="sum-label">Total Projects</div>
+      <div class="sum-val" id="sum-projects">0</div>
+      <div class="sum-unit">Active this month</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-label">Total Task Executions</div>
+      <div class="sum-val" id="sum-tasks">0</div>
+      <div class="sum-unit">Cumulative count</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-label">Total Man-Hours</div>
+      <div class="sum-val" id="sum-hours">0</div>
+      <div class="sum-unit">Across all projects</div>
+    </div>
+  </div>
+
+  <!-- Declaration -->
+  <div class="declaration">
+    <label>
+      <input type="checkbox" id="declaration-check" />
+      <span>I hereby declare that the information provided in this monthly performance report is true, accurate, and complete to the best of my knowledge. I understand that any false or misleading information may result in disciplinary action as per IMARAT's HR Policy.</span>
+    </label>
+  </div>
+
+  <!-- Buttons -->
+  <div class="submit-row">
+    <button class="btn-reset" onclick="resetForm()">&#8635; Reset form</button>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn-export" onclick="exportCSV()">&#8681; Export CSV</button>
+      <button class="btn-submit" onclick="submitForm()">&#10003; Submit Report</button>
+    </div>
+  </div>
+</main>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<!-- Success Screen -->
+<div id="success-screen">
+  <div class="success-icon">&#10003;</div>
+  <div class="success-title">Report Submitted</div>
+  <div class="success-sub">Your May 2026 performance report has been successfully submitted to IMARAT HR.</div>
+  <div class="success-meta">
+    <strong>Submission Summary</strong>
+    <p id="ss-name"></p>
+    <p id="ss-sap"></p>
+    <p id="ss-dept"></p>
+    <p id="ss-projects"></p>
+    <p id="ss-hours"></p>
+    <p id="ss-time"></p>
+  </div>
+  <button class="btn-submit" onclick="newSubmission()" style="font-size:14px">&#43; Submit another</button>
+</div>
+
+<script>
+let projCount = 0;
+const taskCounters = {};
+
+function addProject() {
+  projCount++;
+  const id = projCount;
+  const c = document.getElementById('projects-container');
+  const div = document.createElement('div');
+  div.className = 'project-block';
+  div.id = 'proj-' + id;
+  div.innerHTML = `
+    <div class="project-head">
+      <div class="proj-label">
+        <div class="proj-badge">${id}</div>
+        Project ${id}
+      </div>
+      ${id > 1 ? `<button class="btn-remove" onclick="removeProject(${id})">&#10005; Remove</button>` : ''}
+    </div>
+    <div class="project-body">
+      <div class="proj-name-row field-group">
+        <label class="field-label">Project Name <span class="req-mark">*</span></label>
+        <input type="text" class="proj-name" placeholder="Enter project name" />
+      </div>
+      <div class="tasks-scroll">
+        <table class="tasks" id="tbl-${id}">
+          <thead><tr>
+            <th>#</th>
+            <th class="col-task">Task Description *</th>
+            <th class="col-tat">TAT (hrs) *</th>
+            <th class="col-times">Times Performed *</th>
+            <th class="col-mhpt">Man-hrs/Task</th>
+            <th class="col-total">Total Man-hrs</th>
+            <th class="col-del"></th>
+          </tr></thead>
+          <tbody id="tb-${id}"></tbody>
+          <tfoot><tr>
+            <td colspan="5" style="color:var(--text-muted);font-size:12px">Project subtotal</td>
+            <td class="proj-subtotal" id="ptot-${id}">—</td>
+            <td></td>
+          </tr></tfoot>
+        </table>
+      </div>
+      <button class="btn-add-task" onclick="addTask(${id})">&#43; Add task row</button>
+    </div>`;
+  c.appendChild(div);
+  addTask(id);
+  recalc();
+}
+
+function addTask(pid) {
+  if (!taskCounters[pid]) taskCounters[pid] = 0;
+  taskCounters[pid]++;
+  const tid = taskCounters[pid];
+  const tb = document.getElementById('tb-' + pid);
+  const tr = document.createElement('tr');
+  tr.id = `tr-${pid}-${tid}`;
+  tr.innerHTML = `
+    <td class="num-cell">${tid}</td>
+    <td class="col-task"><input type="text" placeholder="Describe the task…" style="width:100%" /></td>
+    <td class="col-tat"><input type="number" min="0" step="0.25" placeholder="e.g. 2" style="width:80px" oninput="calcRow(this,${pid},${tid})" /></td>
+    <td class="col-times"><input type="number" min="0" step="1" placeholder="e.g. 5" style="width:72px" oninput="calcRow(this,${pid},${tid})" /></td>
+    <td class="col-mhpt" id="mhpt-${pid}-${tid}">—</td>
+    <td class="col-total" id="tot-${pid}-${tid}">—</td>
+    <td class="col-del"><button class="btn-del" onclick="removeTask(${pid},${tid})" title="Remove row">&#10005;</button></td>`;
+  tb.appendChild(tr);
+  recalc();
+}
+
+function calcRow(inp, pid, tid) {
+  const tr = document.getElementById(`tr-${pid}-${tid}`);
+  const nums = tr.querySelectorAll('input[type=number]');
+  const tat = parseFloat(nums[0].value) || 0;
+  const times = parseFloat(nums[1].value) || 0;
+  const total = tat * times;
+  document.getElementById(`mhpt-${pid}-${tid}`).textContent = tat ? tat.toFixed(2) + ' hr' : '—';
+  document.getElementById(`tot-${pid}-${tid}`).textContent = total ? total.toFixed(2) : '—';
+  updateProjTotal(pid);
+  recalc();
+}
+
+function updateProjTotal(pid) {
+  const tb = document.getElementById('tb-' + pid);
+  let sum = 0;
+  tb.querySelectorAll('tr').forEach(tr => {
+    const nums = tr.querySelectorAll('input[type=number]');
+    if (nums.length >= 2) sum += (parseFloat(nums[0].value)||0) * (parseFloat(nums[1].value)||0);
+  });
+  const el = document.getElementById('ptot-' + pid);
+  if (el) el.textContent = sum ? sum.toFixed(2) + ' hrs' : '—';
+}
+
+function removeTask(pid, tid) {
+  const tr = document.getElementById(`tr-${pid}-${tid}`);
+  if (tr) tr.remove();
+  updateProjTotal(pid);
+  recalc();
+}
+
+function removeProject(id) {
+  const el = document.getElementById('proj-' + id);
+  if (el) el.remove();
+  recalc();
+}
+
+function recalc() {
+  const blocks = document.querySelectorAll('.project-block');
+  let totalTasks = 0, totalHours = 0;
+  blocks.forEach(b => {
+    b.querySelectorAll('tbody tr').forEach(tr => {
+      const nums = tr.querySelectorAll('input[type=number]');
+      if (nums.length >= 2) {
+        const times = parseFloat(nums[1].value) || 0;
+        totalTasks += times;
+        totalHours += (parseFloat(nums[0].value)||0) * times;
+      }
+    });
+  });
+  document.getElementById('sum-projects').textContent = blocks.length;
+  document.getElementById('sum-tasks').textContent = Math.round(totalTasks);
+  document.getElementById('sum-hours').textContent = totalHours.toFixed(2);
+}
+
+function toast(msg, type='', dur=3500) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = type;
+  t.style.display = 'block';
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.style.display = 'none', dur);
+}
+
+function validate() {
+  const required = [
+    ['sap-id','SAP ID'], ['emp-name','Full Name'], ['designation','Designation'],
+    ['department','Department'], ['line-manager','Line Manager'],
+    ['salary','Salary'], ['joining-date','Date of Joining']
+  ];
+  for (const [id, label] of required) {
+    const el = document.getElementById(id);
+    if (!el.value.trim()) {
+      el.classList.add('error');
+      el.focus();
+      toast('Please fill in: ' + label, 'error');
+      setTimeout(() => el.classList.remove('error'), 2500);
+      return false;
+    }
+  }
+  const blocks = document.querySelectorAll('.project-block');
+  if (!blocks.length) { toast('Please add at least one project.', 'error'); return false; }
+  for (const b of blocks) {
+    const pn = b.querySelector('.proj-name');
+    if (!pn.value.trim()) {
+      pn.classList.add('error');
+      pn.focus();
+      toast('Please enter a project name for each project.', 'error');
+      setTimeout(() => pn.classList.remove('error'), 2500);
+      return false;
+    }
+  }
+  if (!document.getElementById('declaration-check').checked) {
+    toast('Please confirm the declaration before submitting.', 'error');
+    return false;
+  }
+  return true;
+}
+
+function submitForm() {
+  if (!validate()) return;
+  const name = document.getElementById('emp-name').value;
+  const sap = document.getElementById('sap-id').value;
+  const dept = document.getElementById('department').value;
+  const blocks = document.querySelectorAll('.project-block');
+  document.getElementById('ss-name').textContent = 'Employee: ' + name;
+  document.getElementById('ss-sap').textContent = 'SAP ID: ' + sap;
+  document.getElementById('ss-dept').textContent = 'Department: ' + dept;
+  document.getElementById('ss-projects').textContent = 'Projects: ' + blocks.length;
+  document.getElementById('ss-hours').textContent = 'Total Man-Hours: ' + document.getElementById('sum-hours').textContent;
+  document.getElementById('ss-time').textContent = 'Submitted: ' + new Date().toLocaleString('en-PK', {timeZone:'Asia/Karachi'});
+  document.getElementById('success-screen').style.display = 'flex';
+  window.scrollTo(0,0);
+}
+
+function newSubmission() {
+  document.getElementById('success-screen').style.display = 'none';
+  resetForm();
+}
+
+function resetForm() {
+  if (!confirm('Reset all form data? This cannot be undone.')) return;
+  ['sap-id','emp-name','designation','line-manager','salary','joining-date','submission-date'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('department').value = '';
+  document.getElementById('declaration-check').checked = false;
+  document.getElementById('projects-container').innerHTML = '';
+  projCount = 0;
+  Object.keys(taskCounters).forEach(k => delete taskCounters[k]);
+  recalc();
+  addProject();
+  toast('Form has been reset.', '', 2000);
+}
+
+function exportCSV() {
+  if (!document.getElementById('emp-name').value) { toast('Please fill in employee information before exporting.', 'error'); return; }
+  const rows = [];
+  rows.push(['IMARAT Monthly Performance Report - May 2026']);
+  rows.push([]);
+  rows.push(['SAP ID', document.getElementById('sap-id').value]);
+  rows.push(['Full Name', document.getElementById('emp-name').value]);
+  rows.push(['Designation', document.getElementById('designation').value]);
+  rows.push(['Department', document.getElementById('department').value]);
+  rows.push(['Line Manager', document.getElementById('line-manager').value]);
+  rows.push(['Salary (PKR)', document.getElementById('salary').value]);
+  rows.push(['Date of Joining', document.getElementById('joining-date').value]);
+  rows.push(['Date of Submission', document.getElementById('submission-date').value || new Date().toISOString().split('T')[0]]);
+  rows.push([]);
+  rows.push(['Project', 'Task Description', 'TAT (hrs)', 'Times Performed', 'Total Man-Hours']);
+  document.querySelectorAll('.project-block').forEach(b => {
+    const pName = b.querySelector('.proj-name').value || 'Unnamed Project';
+    b.querySelectorAll('tbody tr').forEach(tr => {
+      const task = tr.querySelector('input[type=text]')?.value || '';
+      const nums = tr.querySelectorAll('input[type=number]');
+      const tat = nums[0]?.value || '';
+      const times = nums[1]?.value || '';
+      const total = (parseFloat(tat)||0) * (parseFloat(times)||0);
+      rows.push([pName, task, tat, times, total ? total.toFixed(2) : '']);
+    });
+  });
+  rows.push([]);
+  rows.push(['Total Projects', document.getElementById('sum-projects').textContent]);
+  rows.push(['Total Task Executions', document.getElementById('sum-tasks').textContent]);
+  rows.push(['Total Man-Hours', document.getElementById('sum-hours').textContent]);
+
+  const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g,'""') + '"').join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+  a.download = 'IMARAT_Report_' + (document.getElementById('sap-id').value || 'Employee') + '_May2026.csv';
+  a.click();
+  toast('CSV exported successfully.', 'success');
+}
+
+document.getElementById('submission-date').value = new Date().toISOString().split('T')[0];
+addProject();
+</script>
+</body>
+</html>
